@@ -4,11 +4,7 @@ export function useIdleReady(): boolean {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    const browserWindow = window as Window & {
+    const browserWindow = window as Omit<Window, 'requestIdleCallback' | 'cancelIdleCallback'> & {
       requestIdleCallback?: (callback: IdleRequestCallback) => number;
       cancelIdleCallback?: (id: number) => void;
     };

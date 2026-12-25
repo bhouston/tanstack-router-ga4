@@ -163,7 +163,7 @@ describe('GoogleAnalytics', () => {
     await waitFor(() => {
       expect(appendChildSpy).toHaveBeenCalled();
       const scriptElement = appendChildSpy.mock.calls.find((call: [Node]) =>
-        (call[0] as HTMLScriptElement)?.src?.includes('googletagmanager.com'),
+        (call[0] as Partial<HTMLScriptElement>).src?.includes('googletagmanager.com'),
       )?.[0] as HTMLScriptElement | undefined;
       expect(scriptElement).toBeDefined();
       expect(scriptElement?.src).toContain('G-OTHER');
@@ -186,7 +186,7 @@ describe('GoogleAnalytics', () => {
     });
 
     const appendedLoaderScripts = appendChildSpy.mock.calls.filter((call: [Node]) =>
-      (call[0] as HTMLScriptElement)?.src?.includes('googletagmanager.com/gtag/js'),
+      (call[0] as Partial<HTMLScriptElement>).src?.includes('googletagmanager.com/gtag/js'),
     );
     expect(appendedLoaderScripts).toHaveLength(0);
 
