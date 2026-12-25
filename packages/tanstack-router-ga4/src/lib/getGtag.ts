@@ -24,10 +24,9 @@ export function getGtag(): Window['gtag'] | undefined {
     return undefined;
   }
 
+  // oxlint-disable-next-line typescript/no-unnecessary-condition, typescript/prefer-nullish-coalescing -- the page may not have created dataLayer yet
   window.dataLayer = window.dataLayer || [];
-  if (!window.gtag) {
-    window.gtag = gtag as unknown as Gtag;
-  }
+  window.gtag ??= gtag as unknown as Gtag;
 
   return window.gtag;
 }

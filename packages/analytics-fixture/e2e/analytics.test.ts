@@ -6,7 +6,7 @@ const BASE_URL = `http://localhost:${process.env.PLAYWRIGHT_PORT || 3100}`;
 
 async function getDataLayerEventNames(page: Page): Promise<string[]> {
   const dataLayer = await page.evaluate(() => {
-    const dl = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
+    const dl = (window as Partial<Pick<Window, 'dataLayer'>>).dataLayer ?? [];
     return dl.map((entry: unknown) => (Array.isArray(entry) ? entry : Array.from(entry as ArrayLike<unknown>)));
   });
   return dataLayer
@@ -19,7 +19,7 @@ async function getDataLayerEventNames(page: Page): Promise<string[]> {
 
 async function getNormalizedDataLayer(page: Page): Promise<unknown[][]> {
   return page.evaluate(() => {
-    const dl = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
+    const dl = (window as Partial<Pick<Window, 'dataLayer'>>).dataLayer ?? [];
     return dl.map((entry: unknown) => (Array.isArray(entry) ? entry : Array.from(entry as ArrayLike<unknown>)));
   });
 }
@@ -124,7 +124,7 @@ test.describe('Google Analytics E2E', () => {
     expect(debug).toEqual({ hasDataLayer: true, hasGtag: true });
     {
       const hasUserSet = await page.evaluate(() => {
-        const dl = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
+        const dl = (window as Partial<Pick<Window, 'dataLayer'>>).dataLayer ?? [];
         return dl.some((entry) => {
           const normalized = Array.isArray(entry) ? entry : Array.from(entry as ArrayLike<unknown>);
           return (
@@ -212,7 +212,7 @@ test.describe('Google Analytics E2E', () => {
     });
 
     await getClientIdButton.click();
-    await page.waitForFunction(() => document.body.textContent?.includes('Latest client ID:'), null, {
+    await page.waitForFunction(() => document.body.textContent.includes('Latest client ID:'), null, {
       timeout: 15000,
     });
 
@@ -223,7 +223,7 @@ test.describe('Google Analytics E2E', () => {
     expect(debug).toEqual({ hasDataLayer: true, hasGtag: true });
     {
       const hasGetCommand = await page.evaluate(() => {
-        const dl = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
+        const dl = (window as Partial<Pick<Window, 'dataLayer'>>).dataLayer ?? [];
         return dl.some((entry) => {
           const normalized = Array.isArray(entry) ? entry : Array.from(entry as ArrayLike<unknown>);
           return normalized[0] === 'get' && normalized[1] === 'G-TESTONLY' && normalized[2] === 'client_id';
