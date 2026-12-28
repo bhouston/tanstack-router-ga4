@@ -1,4 +1,4 @@
-import { isGtagLoader, loader, pageViewParams } from '../lib/pageView.js';
+import { isGtagLoader, loaderUrl, pageViewParams } from '../lib/pageView.js';
 import { isDuplicatePageView } from '../lib/isDuplicatePageView.js';
 import { ClientOnly, useLocation } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
@@ -24,17 +24,14 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
 
   // Initialize Google Analytics once: inject gtag script and set up dataLayer
   useEffect(() => {
-    if (!measurementId) return;
-
-    const gtag = getGtag();
+    const gtag = measurementId && getGtag();
     if (!gtag) return;
 
     // The gtag.js loader is shared across measurement IDs, so any existing loader script is reusable.
-    const existingScript = [...document.scripts].some((script) => isGtagLoader(script.src));
-    if (!existingScript) {
+    if (![...document.scripts].some((script) => isGtagLoader(script.src))) {
       const script = document.createElement('script');
       script.async = true;
-      script.src = `${loader}?id=${encodeURIComponent(measurementId)}`;
+      script.src = loaderUrl(measurementId);
       document.head.appendChild(script);
     }
 
@@ -60,22 +57,24 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
     lastPageView.current = { pathname, measurementId };
 
     // The browser URL can still refer to the previous route during navigation.
-    const destination = new URL(href, window.location.origin).href;
     getGtag()?.(
       'event',
       'page_view',
-      pageViewParams(measurementId, pathname, destination, document.title, document.referrer),
+      pageViewParams(
+        measurementId,
+        pathname,
+        new URL(href, window.location.origin).href,
+        document.title,
+        document.referrer,
+      ),
     );
   }, [href, pathname, measurementId]);
 
   return null;
 };
 
-const DeferredGoogleAnalyticsInner = (props: GoogleAnalyticsProps) => {
-  const isIdle = useIdleReady();
-  if (!isIdle) return null;
-  return <GoogleAnalyticsInner {...props} />;
-};
+const DeferredGoogleAnalyticsInner = (props: GoogleAnalyticsProps) =>
+  useIdleReady() ? <GoogleAnalyticsInner {...props} /> : null;
 
 /**
  * Initializes GA4 on the client and sends page views on pathname changes.
