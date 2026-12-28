@@ -149,12 +149,31 @@ describe('GoogleAnalytics', () => {
     mockGtag.mockClear();
 
     rerender(<GoogleAnalytics measurementId="G-OTHER" deferred={false} />);
+    expect(mockGtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({ send_to: 'G-OTHER' }));
     expect(mockGtag.mock.calls.filter((call) => call[0] === 'event')).toHaveLength(1);
 
     rerender(<GoogleAnalytics measurementId="" deferred={false} />);
     mockGtag.mockClear();
     rerender(<GoogleAnalytics measurementId="G-OTHER" deferred={false} />);
+    expect(mockGtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({ send_to: 'G-OTHER' }));
     expect(mockGtag.mock.calls.filter((call) => call[0] === 'event')).toHaveLength(1);
+  });
+
+  it('ignores unrelated scripts that mention the loader in a query parameter', () => {
+    const existing = document.createElement('script');
+    existing.src = 'https://example.org/check?url=https://www.googletagmanager.com/gtag/js';
+    document.head.insertAdjacentElement('beforeend', existing);
+    render(<GoogleAnalytics measurementId="G-DEMO" deferred={false} />);
+    expect(appendChildSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ src: 'https://www.googletagmanager.com/gtag/js?id=G-DEMO' }),
+    );
+  });
+
+  it('keeps an ID containing query delimiters in a single loader parameter', () => {
+    render(<GoogleAnalytics measurementId="G-DEMO&l=custom#fragment" deferred={false} />);
+    expect(appendChildSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ src: 'https://www.googletagmanager.com/gtag/js?id=G-DEMO%26l%3Dcustom%23fragment' }),
+    );
   });
 
   it('creates and appends script with correct measurement ID', async () => {
@@ -170,9 +189,9 @@ describe('GoogleAnalytics', () => {
     });
   });
 
-  it('reuses an existing gtag loader script for a different measurement ID', async () => {
+  it.each(['?id=G-FIRST', '', '#fragment'])('reuses the existing gtag loader script with suffix %s', async (suffix) => {
     const existingScript = document.createElement('script');
-    existingScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-FIRST';
+    existingScript.src = `https://www.googletagmanager.com/gtag/js${suffix}`;
     document.head.insertAdjacentElement('beforeend', existingScript);
 
     appendChildSpy.mockClear();

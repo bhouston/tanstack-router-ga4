@@ -1,3 +1,4 @@
+import { isGtagLoader, loaderUrl, pageViewParams } from '../lib/pageView.js';
 import { isDuplicatePageView } from '../lib/isDuplicatePageView.js';
 import { ClientOnly, useLocation } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
@@ -31,11 +32,11 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
     if (!gtag) return;
 
     // The gtag.js loader is shared across measurement IDs, so any existing loader script is reusable.
-    const existingScript = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    const existingScript = Array.from(document.scripts).some((script) => isGtagLoader(script.src));
     if (!existingScript) {
       const script = document.createElement('script');
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+      script.src = loaderUrl(measurementId);
       document.head.appendChild(script);
     }
 
@@ -60,13 +61,9 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
     if (isDuplicatePageView(lastPageView.current, location.pathname, measurementId)) return;
     lastPageView.current = { pathname: location.pathname, measurementId };
 
-    event('page_view', {
-      page_path: location.pathname,
-      // The browser URL can still refer to the previous route during navigation.
-      page_location: new URL(location.href, window.location.origin).href,
-      page_title: document.title,
-      page_referrer: document.referrer || undefined,
-    });
+    // The browser URL can still refer to the previous route during navigation.
+    const href = new URL(location.href, window.location.origin).href;
+    event('page_view', pageViewParams(measurementId, location.pathname, href, document.title, document.referrer));
   }, [event, location.href, location.pathname, measurementId]);
 
   return null;
