@@ -8,6 +8,10 @@ allowBuilds:
 
 linkWorkspacePackages: true
 
+minimumReleaseAgeExclude:
+  - '@rattlescript/cli@0.0.16'
+  - '@rattlescript/core@0.0.16'
+
 overrides:
   tinypool@<2.1.2: ^2.1.2
   serialize-javascript@<7.0.3: ^7.0.3

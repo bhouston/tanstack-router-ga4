@@ -1,0 +1,64 @@
+name: RattleScript
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rattlescript-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      coverage: ${{ steps.report.outputs.coverage }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: bhouston/rattlescript@6c65551ffa48db29912fb1e985da899f3d47c85d # v0.0.16
+        with:
+          version: '0.0.16'
+          args: --project packages/tanstack-router-ga4
+      # Replace this step with the check action's coverage output once the CLI supports it.
+      - name: Calculate verified coverage for the selected files
+        id: report
+        shell: bash
+        run: |
+          pnpm --silent verify --json | jq -er '
+            (.verified | length) as $verified |
+            ($verified + (.trusted | length) + (.unchecked // 0) + (.withoutContract // 0)) as $total |
+            if $verified == 0 then error("No functions verified") else . end |
+            ((10000 * $verified / $total | floor) / 100) as $coverage |
+            "coverage=\($coverage)", "verified=\($verified)", "total=\($total)"
+          ' > "$RUNNER_TEMP/verification.txt"
+          cat "$RUNNER_TEMP/verification.txt" >> "$GITHUB_OUTPUT"
+      - name: Summarize selected coverage
+        env:
+          VERIFIED: ${{ steps.report.outputs.verified }}
+          TOTAL: ${{ steps.report.outputs.total }}
+          COVERAGE: ${{ steps.report.outputs.coverage }}
+        run: echo "RattleScript verified $VERIFIED of $TOTAL functions in the selected modules ($COVERAGE%)." >> "$GITHUB_STEP_SUMMARY"
+
+  badge:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: bhouston/rattlescript/badge@7f02bf99da65722840c3921fae9296b5e98a6e44
+        with:
+          coverage: ${{ needs.verify.outputs.coverage }}
