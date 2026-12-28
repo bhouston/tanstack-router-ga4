@@ -8,5 +8,5 @@ export function isDuplicatePageView(
   pathname: string,
   measurementId: string,
 ): boolean {
-  return previous !== null && previous.pathname === pathname && previous.measurementId === measurementId;
+  return previous?.pathname === pathname && previous.measurementId === measurementId;
 }

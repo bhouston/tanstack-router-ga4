@@ -1,4 +1,4 @@
-const loader = 'https://www.googletagmanager.com/gtag/js';
+export const loader = 'https://www.googletagmanager.com/gtag/js';
 
 /**
  * @ensures !result || src.startsWith(loader)
@@ -8,13 +8,6 @@ const loader = 'https://www.googletagmanager.com/gtag/js';
  */
 export function isGtagLoader(src: string): boolean {
   return src === loader || src.startsWith(loader + '?') || src.startsWith(loader + '#');
-}
-
-/**
- * Build the shared loader URL with a single, encoded ID value.
- */
-export function loaderUrl(measurementId: string): string {
-  return `${loader}?id=${encodeURIComponent(measurementId)}`;
 }
 
 type PageViewParams = {
