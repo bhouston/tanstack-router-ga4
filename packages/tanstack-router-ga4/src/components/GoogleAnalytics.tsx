@@ -1,7 +1,7 @@
+import { isGtagLoader, loader, pageViewParams } from '../lib/pageView.js';
 import { isDuplicatePageView } from '../lib/isDuplicatePageView.js';
 import { ClientOnly, useLocation } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
-import { useGoogleAnalytics } from '../hooks/useGoogleAnalytics.js';
 import { useIdleReady } from '../hooks/useIdleReady.js';
 import { getGtag } from '../lib/getGtag.js';
 import type { GoogleAnalyticsConfig, GoogleAnalyticsConsentParams } from '../types/googleAnalytics.js';
@@ -19,8 +19,7 @@ export type GoogleAnalyticsProps = {
 };
 
 const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: GoogleAnalyticsProps) => {
-  const location = useLocation();
-  const { event } = useGoogleAnalytics();
+  const { pathname, href } = useLocation();
   const lastPageView = useRef<{ pathname: string; measurementId: string } | null>(null);
 
   // Initialize Google Analytics once: inject gtag script and set up dataLayer
@@ -31,11 +30,11 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
     if (!gtag) return;
 
     // The gtag.js loader is shared across measurement IDs, so any existing loader script is reusable.
-    const existingScript = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    const existingScript = [...document.scripts].some((script) => isGtagLoader(script.src));
     if (!existingScript) {
       const script = document.createElement('script');
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+      script.src = `${loader}?id=${encodeURIComponent(measurementId)}`;
       document.head.appendChild(script);
     }
 
@@ -57,17 +56,17 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
       lastPageView.current = null;
       return;
     }
-    if (isDuplicatePageView(lastPageView.current, location.pathname, measurementId)) return;
-    lastPageView.current = { pathname: location.pathname, measurementId };
+    if (isDuplicatePageView(lastPageView.current, pathname, measurementId)) return;
+    lastPageView.current = { pathname, measurementId };
 
-    event('page_view', {
-      page_path: location.pathname,
-      // The browser URL can still refer to the previous route during navigation.
-      page_location: new URL(location.href, window.location.origin).href,
-      page_title: document.title,
-      page_referrer: document.referrer || undefined,
-    });
-  }, [event, location.href, location.pathname, measurementId]);
+    // The browser URL can still refer to the previous route during navigation.
+    const destination = new URL(href, window.location.origin).href;
+    getGtag()?.(
+      'event',
+      'page_view',
+      pageViewParams(measurementId, pathname, destination, document.title, document.referrer),
+    );
+  }, [href, pathname, measurementId]);
 
   return null;
 };
@@ -92,8 +91,8 @@ const DeferredGoogleAnalyticsInner = (props: GoogleAnalyticsProps) => {
  * <GoogleAnalytics measurementId="G-XXXXXXXXXX" deferred={false} />
  * ```
  */
-export const GoogleAnalytics = ({ deferred = true, ...rest }: GoogleAnalyticsProps) => (
+export const GoogleAnalytics = (props: GoogleAnalyticsProps) => (
   <ClientOnly fallback={null}>
-    {deferred ? <DeferredGoogleAnalyticsInner {...rest} /> : <GoogleAnalyticsInner {...rest} />}
+    {props.deferred === false ? <GoogleAnalyticsInner {...props} /> : <DeferredGoogleAnalyticsInner {...props} />}
   </ClientOnly>
 );

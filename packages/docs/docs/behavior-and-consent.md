@@ -16,6 +16,8 @@ description: Understand page-view triggers, deferred loading, server rendering, 
 | Document title changes without navigation | Does not send a new view                 |
 | Empty measurement ID                      | Skips initialization and automatic views |
 
+Automatic page views set `send_to` to the current measurement ID. If another stream was previously configured on the page, it does not receive these views through the [default routing group](https://developers.google.com/tag-platform/gtagjs/routing). Events you send through the hook keep the routing parameters you supply.
+
 Each automatic event includes `page_path` from the router, `page_location` from the router’s full destination URL resolved against the browser origin, `page_title` from `document.title`, and `page_referrer` from `document.referrer` when present. The browser referrer is not rewritten to the previous client-side route.
 
 Mount one component in a persistent root layout. Other tags or GA4 enhanced-measurement settings may also send navigation events; check your stream configuration if you see duplicates. A component remount or development effect replay can send another view.
@@ -36,7 +38,7 @@ Hook commands can enter the data layer before the loader starts, but queued comm
 
 The component uses TanStack Router's `ClientOnly` boundary with a `null` fallback. It emits no analytics markup on the server and initializes from client effects. Hook commands check for `window` and do nothing on the server. Run analytics calls in response to client effects or user interactions.
 
-The component reuses an existing `googletagmanager.com/gtag/js` loader and existing `window.gtag` when present. It does not remove the shared loader when unmounted.
+The component reuses an existing `https://www.googletagmanager.com/gtag/js` loader and existing `window.gtag` when present. It does not remove the shared loader when unmounted.
 
 ## Set initial consent and apply updates
 
