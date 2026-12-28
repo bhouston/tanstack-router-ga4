@@ -1,3 +1,4 @@
+import { isDuplicatePageView } from '../lib/isDuplicatePageView.js';
 import { ClientOnly, useLocation } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { useGoogleAnalytics } from '../hooks/useGoogleAnalytics.js';
@@ -56,8 +57,7 @@ const GoogleAnalyticsInner = ({ config, consentDefaults, measurementId }: Google
       lastPageView.current = null;
       return;
     }
-    if (lastPageView.current?.pathname === location.pathname && lastPageView.current.measurementId === measurementId)
-      return;
+    if (isDuplicatePageView(lastPageView.current, location.pathname, measurementId)) return;
     lastPageView.current = { pathname: location.pathname, measurementId };
 
     event('page_view', {

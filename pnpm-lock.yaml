@@ -183,6 +183,9 @@ importers:
       '@playwright/test':
         specifier: ^1.61.1
         version: 1.64.1
+      '@rattlescript/cli':
+        specifier: 0.0.16
+        version: 0.0.16
       '@semantic-release/commit-analyzer':
         specifier: ^13.0.1
         version: 13.0.1(semantic-release@25.0.9(supports-color@8.1.1)(typescript@7.1.2))(supports-color@8.1.1)
@@ -1039,6 +1042,14 @@ packages:
 
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
+
+  '@clidoc/core@1.1.3':
+    resolution: {integrity: sha512-W0UVJUvCti7/KUQnHyCLbDDkfko4FzZMzdNPxO2U/+nkyKKwvADlRIOvv5MGIZPMhTp+Y2E+wkHLEcZ86EAlnQ==}
+    engines: {node: '>=22'}
+
+  '@clidoc/yargs@1.1.3':
+    resolution: {integrity: sha512-nDcPV5M3VjbmadfG2l84ZSCRQx5fx8Qs8AaH5/RFspRgEe0+eSJ8qqmykl9Rik/NUSNU4RtaSNtoTvCe7g1aJg==}
+    engines: {node: '>=22'}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -2379,6 +2390,15 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
+  '@rattlescript/cli@0.0.16':
+    resolution: {integrity: sha512-X4+t9poBVsMhZdQvXJxiaBDgiGLUVf4eoFdag917adiRJ1Z3dCGeloMuJUyXUHDZnax3It3xx0YgZsecMtAvaA==}
+    engines: {node: '>=22.12'}
+    hasBin: true
+
+  '@rattlescript/core@0.0.16':
+    resolution: {integrity: sha512-pc6AhZywlqgD+1Njdh3GCJe5VDjor5OdExrm+6uz4BmcKLnVsy+iPU9xyhGU45VGn9dm+PJc7Zr8f+/iWj3/6w==}
+    engines: {node: '>=22.12'}
+
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3335,6 +3355,9 @@ packages:
   astring@1.9.0:
     resolution: {integrity: sha512-LElXdjswlqjWrPpJFg1Fx4wpkOCxj1TDHlSV4PlaRxHGWko024xICaa97ZkMfs6DRKlCguiAI+rbXv5GWwXIkg==}
     hasBin: true
+
+  async-mutex@0.3.2:
+    resolution: {integrity: sha512-HuTK7E7MT7jZEh1P9GtRW9+aTWiDWWi9InbZ5hjxrnRa39KS4BW04+xLBhYNS2aXhHUIKZSw3gj4Pn1pj+qGAA==}
 
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
@@ -7383,6 +7406,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
@@ -7838,6 +7866,12 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
+  yargs-file-commands@2.1.1:
+    resolution: {integrity: sha512-vKt/Cnj0jcBlPU1zXOKmpW02yAipiWYeHauDqxY5wVKRvA2jwm9lY7FuMTULpRKikbV/l3oGtV+pfx805Q6W3w==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      yargs: ^18.0.0
+
   yargs-parser@20.2.9:
     resolution: {integrity: sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==}
     engines: {node: '>=10'}
@@ -7861,6 +7895,10 @@ packages:
   yoctocolors@2.2.0:
     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
     engines: {node: '>=18'}
+
+  z3-solver@5.5.0:
+    resolution: {integrity: sha512-veHTRw8nhnR/oTEUofs1w5/VlKSsyMTI0BVC4afAJPQXPJPTerZrru8uAtOmNRW8snSEdKiTKrAm3qWFhgbEFg==}
+    engines: {node: '>=16'}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -8822,6 +8860,16 @@ snapshots:
   '@bcoe/v8-coverage@1.0.2': {}
 
   '@blazediff/core@1.10.0': {}
+
+  '@clidoc/core@1.1.3':
+    dependencies:
+      ajv: 8.20.0
+      ajv-formats: 3.0.1
+      yaml: 2.9.1
+
+  '@clidoc/yargs@1.1.3':
+    dependencies:
+      '@clidoc/core': 1.1.3
 
   '@colors/colors@1.5.0':
     optional: true
@@ -10897,6 +10945,19 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
+  '@rattlescript/cli@0.0.16':
+    dependencies:
+      '@clidoc/core': 1.1.3
+      '@clidoc/yargs': 1.1.3
+      '@rattlescript/core': 0.0.16
+      yargs: 18.2.0
+      yargs-file-commands: 2.1.1(yargs@18.2.0)
+
+  '@rattlescript/core@0.0.16':
+    dependencies:
+      typescript: 6.0.3
+      z3-solver: 5.5.0
+
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
 
@@ -11830,6 +11891,10 @@ snapshots:
       js-tokens: 10.0.3
 
   astring@1.9.0: {}
+
+  async-mutex@0.3.2:
+    dependencies:
+      tslib: 2.8.1
 
   asynckit@0.4.0: {}
 
@@ -16346,6 +16411,8 @@ snapshots:
 
   typescript@5.9.3: {}
 
+  typescript@6.0.3: {}
+
   typescript@7.1.2:
     optionalDependencies:
       '@typescript/typescript-aix-ppc64': 7.1.2
@@ -16799,6 +16866,10 @@ snapshots:
 
   yaml@2.9.1: {}
 
+  yargs-file-commands@2.1.1(yargs@18.2.0):
+    dependencies:
+      yargs: 18.2.0
+
   yargs-parser@20.2.9: {}
 
   yargs-parser@22.0.0: {}
@@ -16825,5 +16896,9 @@ snapshots:
   yocto-queue@1.2.2: {}
 
   yoctocolors@2.2.0: {}
+
+  z3-solver@5.5.0:
+    dependencies:
+      async-mutex: 0.3.2
 
   zwitch@2.0.4: {}
