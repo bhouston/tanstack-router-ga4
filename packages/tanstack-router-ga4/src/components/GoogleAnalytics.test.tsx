@@ -159,9 +159,14 @@ describe('GoogleAnalytics', () => {
     expect(mockGtag.mock.calls.filter((call) => call[0] === 'event')).toHaveLength(1);
   });
 
-  it('ignores unrelated scripts that mention the loader in a query parameter', () => {
+  it.each([
+    'https://example.org/check?url=https://www.googletagmanager.com/gtag/js',
+    'https://www.googletagmanager.com/gtag/js.map',
+    'https://www.googletagmanager.com/gtag/js/extra?id=G-FIRST',
+    'https://www.googletagmanager.com/gtag/js%3Fid=G-FIRST',
+  ])('ignores an unrelated script at %s', (src) => {
     const existing = document.createElement('script');
-    existing.src = 'https://example.org/check?url=https://www.googletagmanager.com/gtag/js';
+    existing.src = src;
     document.head.insertAdjacentElement('beforeend', existing);
     render(<GoogleAnalytics measurementId="G-DEMO" deferred={false} />);
     expect(appendChildSpy).toHaveBeenCalledWith(
@@ -170,9 +175,11 @@ describe('GoogleAnalytics', () => {
   });
 
   it('keeps an ID containing query delimiters in a single loader parameter', () => {
-    render(<GoogleAnalytics measurementId="G-DEMO&l=custom#fragment" deferred={false} />);
+    render(<GoogleAnalytics measurementId="G-DEMO+test&l=custom#fragment" deferred={false} />);
     expect(appendChildSpy).toHaveBeenCalledWith(
-      expect.objectContaining({ src: 'https://www.googletagmanager.com/gtag/js?id=G-DEMO%26l%3Dcustom%23fragment' }),
+      expect.objectContaining({
+        src: 'https://www.googletagmanager.com/gtag/js?id=G-DEMO%2Btest%26l%3Dcustom%23fragment',
+      }),
     );
   });
 
@@ -185,32 +192,35 @@ describe('GoogleAnalytics', () => {
         (call[0] as Partial<HTMLScriptElement>).src?.includes('googletagmanager.com'),
       )?.[0] as HTMLScriptElement | undefined;
       expect(scriptElement).toBeDefined();
-      expect(scriptElement?.src).toContain('G-OTHER');
+      expect(scriptElement?.src).toBe('https://www.googletagmanager.com/gtag/js?id=G-OTHER');
     });
   });
 
-  it.each(['?id=G-FIRST', '', '#fragment'])('reuses the existing gtag loader script with suffix %s', async (suffix) => {
-    const existingScript = document.createElement('script');
-    existingScript.src = `https://www.googletagmanager.com/gtag/js${suffix}`;
-    document.head.insertAdjacentElement('beforeend', existingScript);
+  it.each(['', '?', '?id=G-FIRST', '?id=G-FIRST#fragment', '#', '#fragment', '#?id=G-FIRST'])(
+    'reuses the existing gtag loader script with suffix %s',
+    async (suffix) => {
+      const existingScript = document.createElement('script');
+      existingScript.src = `https://www.googletagmanager.com/gtag/js${suffix}`;
+      document.head.insertAdjacentElement('beforeend', existingScript);
 
-    appendChildSpy.mockClear();
+      appendChildSpy.mockClear();
 
-    render(<GoogleAnalytics measurementId="G-SECOND" />);
+      render(<GoogleAnalytics measurementId="G-SECOND" />);
 
-    await waitFor(() => {
-      expect(mockGtag).toHaveBeenCalledWith('config', 'G-SECOND', {
-        send_page_view: false,
+      await waitFor(() => {
+        expect(mockGtag).toHaveBeenCalledWith('config', 'G-SECOND', {
+          send_page_view: false,
+        });
       });
-    });
 
-    const appendedLoaderScripts = appendChildSpy.mock.calls.filter((call: [Node]) =>
-      (call[0] as Partial<HTMLScriptElement>).src?.includes('googletagmanager.com/gtag/js'),
-    );
-    expect(appendedLoaderScripts).toHaveLength(0);
+      const appendedLoaderScripts = appendChildSpy.mock.calls.filter((call: [Node]) =>
+        (call[0] as Partial<HTMLScriptElement>).src?.includes('googletagmanager.com/gtag/js'),
+      );
+      expect(appendedLoaderScripts).toHaveLength(0);
 
-    existingScript.remove();
-  });
+      existingScript.remove();
+    },
+  );
 
   describe('dataLayer integration (Strategy 2)', () => {
     beforeEach(() => {
