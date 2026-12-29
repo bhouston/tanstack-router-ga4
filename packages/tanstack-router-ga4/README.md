@@ -2,7 +2,7 @@
   <a href="https://npmjs.com/package/tanstack-router-ga4"><img src="https://img.shields.io/npm/v/tanstack-router-ga4.svg" alt="npm package"></a>
   <a href="https://www.npmtrends.com/tanstack-router-ga4"><img src="https://img.shields.io/npm/dw/tanstack-router-ga4.svg" alt="npm downloads"></a>
   <a href="https://codecov.io/gh/bhouston/tanstack-router-ga4"><img src="https://codecov.io/gh/bhouston/tanstack-router-ga4/branch/main/graph/badge.svg" alt="coverage"></a>
-  <a href="https://github.com/bhouston/tanstack-router-ga4/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/tanstack-router-ga4/rattlescript-badges/verified.svg" alt="RattleScript verified coverage in selected modules"></a>
+  <a href="https://github.com/bhouston/tanstack-router-ga4/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/tanstack-router-ga4/verifyscript-badges/verified.svg" alt="VerifyScript verified coverage in selected modules"></a>
   <a href="https://discord.gg/fwupDN493R"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
   <a href="https://tanstack-router-ga4.ben3d.ca"><img src="https://img.shields.io/badge/docs-read-blue?style=flat" alt="documentation"></a>
 </p>
