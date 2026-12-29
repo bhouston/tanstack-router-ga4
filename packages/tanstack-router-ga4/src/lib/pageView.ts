@@ -5,6 +5,7 @@ const loader = 'https://www.googletagmanager.com/gtag/js';
  * @ensures !result || src === loader || src.startsWith(loader + '?') || src.startsWith(loader + '#')
  * @ensures src !== loader || result
  * @ensures !src.startsWith(loader + '?') || result
+ * @ensures !src.startsWith(loader + '#') || result
  */
 export function isGtagLoader(src: string): boolean {
   return src === loader || src.startsWith(loader + '?') || src.startsWith(loader + '#');
@@ -12,7 +13,9 @@ export function isGtagLoader(src: string): boolean {
 
 /**
  * @ensures result.startsWith(loader + '?id=')
- * @ensures !result.includes('&') && !result.includes('#')
+ * @ensures !result.includes('&') && !result.includes('#') && !result.includes('+')
+ * @ensures !/^[A-Za-z0-9_-]+$/.test(measurementId) || result === loader + '?id=' + measurementId
+ * @ensures result.length >= (loader + '?id=').length + measurementId.length
  */
 export function loaderUrl(measurementId: string): string {
   return `${loader}?id=${encodeURIComponent(measurementId)}`;
