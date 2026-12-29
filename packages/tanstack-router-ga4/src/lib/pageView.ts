@@ -16,6 +16,8 @@ export function isGtagLoader(src: string): boolean {
  * @ensures !result.includes('&') && !result.includes('#') && !result.includes('+')
  * @ensures !/^[A-Za-z0-9_-]+$/.test(measurementId) || result === loader + '?id=' + measurementId
  * @ensures result.length >= (loader + '?id=').length + measurementId.length
+ * @ensures result.length > measurementId.length
+ * @ensures measurementId !== '' || result === loader + '?id='
  */
 export function loaderUrl(measurementId: string): string {
   return `${loader}?id=${encodeURIComponent(measurementId)}`;
