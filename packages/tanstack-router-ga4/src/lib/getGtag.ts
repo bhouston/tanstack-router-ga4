@@ -14,6 +14,7 @@ declare global {
   }
 }
 
+/** @ensures window.dataLayer.length > 0 */
 // oxlint-disable-next-line prefer-rest-params -- GA4 requires the native Arguments object
 function gtag() {
   window.dataLayer.push(arguments);
