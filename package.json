@@ -47,7 +47,7 @@
     "semantic-release": "^25.0.9",
     "size-limit": "^14.0.0",
     "typescript": "7.1.2",
-    "verifyscript": "0.0.21",
+    "verifyscript": "0.0.24",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },

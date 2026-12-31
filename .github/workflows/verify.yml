@@ -29,9 +29,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - id: report
-        uses: bhouston/verifyscript@05f9ede574574eb147c129eac167192d677b820d # v0.0.21
+        uses: bhouston/verifyscript@7fce31c7e33ea772fff43ea6b5a81ae5d5784f11 # v0.0.24
         with:
-          version: '0.0.21'
+          version: '0.0.24'
           args: --project packages/tanstack-router-ga4
           minimum-coverage: '0.01'
 
@@ -42,6 +42,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bhouston/verifyscript/badge@05f9ede574574eb147c129eac167192d677b820d # v0.0.21
+      - uses: bhouston/verifyscript/badge@7fce31c7e33ea772fff43ea6b5a81ae5d5784f11 # v0.0.24
         with:
           coverage: ${{ needs.verify.outputs.coverage }}
