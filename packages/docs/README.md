@@ -1,5 +1,10 @@
 # Documentation website
 
+<p align="center">
+  <a href="https://codecov.io/gh/bhouston/tanstack-router-ga4"><img src="https://codecov.io/gh/bhouston/tanstack-router-ga4/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/tanstack-router-ga4/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/tanstack-router-ga4/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage in selected modules"></a>
+</p>
+
 Docusaurus static site, styled to match [mtlx](https://mtlx.ben3d.ca).
 
 From the repository root:
