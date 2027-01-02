@@ -8,7 +8,7 @@
     "build": "pnpm -r build",
     "tsc": "pnpm -r tsc",
     "dev": "pnpm --filter @tanstack-router-ga4/docs dev",
-    "verify": "vsc --project packages/tanstack-router-ga4",
+    "verify": "vsc",
     "test": "vitest run --project library",
     "test:unit": "pnpm tsc && vitest run --project library --coverage",
     "test:e2e": "playwright test",
